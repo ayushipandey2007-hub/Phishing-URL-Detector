@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishGuard | URL Security Scanner</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            color: #f1f5f9;
+            background: linear-gradient(135deg, #050b18, #0b1730, #07111f);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+            padding: 38px;
+            background: rgba(15, 29, 53, 0.95);
+            border: 1px solid #233d63;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+        }
+
+        .brand {
+            color: #55b7ff;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            text-align: center;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 34px;
+            margin: 15px 0 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #a8b8d0;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: #dce8f8;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            background: #081326;
+            color: white;
+            border: 1px solid #34547e;
+            border-radius: 10px;
+            font-size: 15px;
+            outline: none;
+            margin-bottom: 16px;
+        }
+
+        input:focus {
+            border-color: #42a5ff;
+            box-shadow: 0 0 0 3px rgba(66, 165, 255, 0.15);
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(90deg, #1677e8, #16a8d9);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            filter: brightness(1.12);
+        }
+
+        .result {
+            margin-top: 22px;
+            padding: 16px;
+            background: #0a1d32;
+            border: 1px solid #2b5079;
+            border-radius: 10px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 12px;
+            color: #91a4bf;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                padding: 25px 20px;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+        <div class="brand">PHISHGUARD</div>
+
+        <h1>URL Security Scanner</h1>
+
+        <p class="subtitle">
+            Check a website address for common suspicious URL patterns.
+        </p>
+
+        <form method="POST" action="/">
+            <label for="url">Website URL</label>
+
+            <input
+                type="url"
+                id="url"
+                name="url"
+                placeholder="https://example.com"
+                value="{{ url }}"
+                required
+            >
+
+            <button type="submit">Scan URL →</button>
+        </form>
+
+        {% if result %}
+            <div class="result" role="status">
+                <strong>Scan Result</strong>
+                <p>{{ result }}</p>
+            </div>
+        {% endif %}
+
+        <div class="footer">
+            Python + Flask | Cybersecurity Project<br>
+            Educational tool — results are not a guarantee of website safety.
+        </div>
+    </main>
+</body>
+</html>
